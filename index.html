@@ -112,7 +112,7 @@ h1 mark{background:var(--light);color:inherit;padding:0 14px 4px;border-radius:1
 .is-auto .rail div{background:var(--ink)}
 .is-auto .rail span{display:block}
 @keyframes flow{from{left:0%}to{left:100%}}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .flow li{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .flow .n{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 .flow .t{font-weight:700;font-size:19px;line-height:1.2;min-height:46px}
@@ -123,6 +123,14 @@ h1 mark{background:var(--light);color:inherit;padding:0 14px 4px;border-radius:1
 .chip.human{background:var(--sage);border-color:var(--sage);color:#FFFFFF}
 .flowfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1.5px dashed var(--line2);font-size:14px;color:var(--muted)}
 .flowfoot strong{font-size:16px;font-weight:600;color:var(--ink)}
+
+@media (min-width:1100px){
+.auto{padding:28px 20px}
+.flow{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.flow li{padding:16px 12px}
+.flow .t{font-size:18px}
+.chip{padding:5px 9px}
+}
 
 /* 3. Ways */
 .way{background:var(--ink);color:#FFFFFF;border-radius:28px;padding:clamp(28px,4vw,52px);display:flex;flex-wrap:wrap;gap:40px;align-items:center}
@@ -196,6 +204,7 @@ h1{letter-spacing:-2px}
 .blk{font-size:11px;padding:0 3px}
 .ninth{font-size:0;padding:0}
 .switch button{padding:11px 14px}
+.flow{grid-template-columns:minmax(0,1fr)}
 .flow .t,.flow .x{min-height:0}
 .steps::before{left:27px;right:auto;top:0;bottom:60px;width:3px;height:auto}
 .steps li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:4px}
