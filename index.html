@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 9th Hour — AI agents &amp; automation consultancy</title>
+<meta name="description" content="We find the busywork that keeps your team late, automate it with AI agents and smart workflows, and teach your team to run it. Everyone finishes on time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 9th Hour: No more 9th hour.">
+<meta property="og:description" content="We find the busywork that keeps your team late, automate it, and teach your team to run it. Everyone finishes on time.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23CFE6C3'/%3E%3Cg transform='translate(9 6) scale(0.44)' fill='none' stroke='%231C211D' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 62 44 A 24 24 0 1 0 62 45'/%3E%3Cpath d='M 62 12 L 62 110 M 62 78 C 62 64 70 58 82 58 C 94 58 102 64 102 78 L 102 110'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C211D;--body:#3B433D;--soft:#56605A;--muted:#66706A;--grey:#848C86;--sage:#2E6B4E;--light:#CFE6C3;--line:#DDE2D9;--line2:#CDD4CB;--clay:#B9714F}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:'Proxima Nova',Montserrat,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+button,input,textarea{font-family:inherit}
+[hidden]{display:none!important}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:var(--sage)}
+section[id]{scroll-margin-top:56px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;flex-direction:column;gap:10px}
+.headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.6px;color:var(--sage)}
+h2{font-weight:700;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-1.5px}
+.sub{font-size:18px;color:var(--soft)}
+.next{align-self:flex-start;font-weight:600;font-size:17px;display:inline-flex;gap:10px;align-items:center;transition:gap .2s ease}
+.next:hover{gap:16px}
+.btn{transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:0 8px 20px rgba(46,107,78,.3)}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #E1E5DE}
+nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:24px;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.logo,.logo:hover{color:var(--ink)}
+.logo svg{height:34px;width:auto;display:block}
+.logo .the{color:var(--grey);font-weight:500}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14px;font-weight:500}
+.links b{color:var(--sage);font-weight:600}
+.links .btn,.links .btn:hover{background:var(--sage);color:#FFFFFF;padding:11px 18px;border-radius:999px;border:2px solid var(--sage)}
+.links .btn b{color:var(--light)}
+
+/* Hero */
+.hero{padding-top:80px;align-items:center;text-align:center;gap:24px}
+h1{font-weight:700;font-size:clamp(46px,7vw,92px);line-height:1.15;letter-spacing:-3px;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:14px}
+h1 mark{background:var(--light);color:inherit;padding:0 14px 4px;border-radius:14px}
+.hero p{font-size:21px;line-height:1.5;color:var(--body);max-width:560px}
+.cta,.cta:hover{background:var(--sage);color:#FFFFFF}
+.cta{font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;border:2px solid var(--sage);display:inline-flex;gap:10px;align-items:center}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.up1{animation:up .7s ease both}.up2{animation:up .7s .15s ease both}.up3{animation:up .7s .3s ease both}
+.bob{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+
+/* Cards and switches */
+.card{background:#FFFFFF;border:2px solid var(--ink);border-radius:28px;padding:28px;display:flex;flex-direction:column}
+.switch{display:flex;gap:6px;padding:6px;background:#FFFFFF;border:2px solid var(--ink);border-radius:999px}
+.switch button{font-size:15px;font-weight:600;padding:11px 18px;border-radius:999px;border:0;cursor:pointer;transition:background .2s ease;background:transparent;color:var(--ink);white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--light);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* 1. Workday demo */
+.day{gap:22px}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.status{font-weight:700;font-size:22px}
+.dayctl{display:flex;align-items:center;gap:10px}
+.wbtn{font-size:15px;font-weight:600;padding:12px 20px 12px 16px;border-radius:999px;border:0;background:var(--sage);color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.wbtn:hover{transform:translate(-2px,-2px);box-shadow:0 6px 16px rgba(28,33,29,.15)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(46,107,78,.45)}70%{box-shadow:0 0 0 14px rgba(46,107,78,0)}100%{box-shadow:0 0 0 0 rgba(46,107,78,0)}}
+.pulse{animation:ring 1.8s ease-out infinite}
+.pulse:hover{animation:none}
+.iconbtn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line2);background:#FFFFFF;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform .3s ease,background .2s ease}
+.iconbtn:hover{transform:rotate(-120deg);background:#EDF1EA}
+.timeline{display:flex;flex-direction:column;gap:8px}
+.hours{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.bar{position:relative;height:76px;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#FFFFFF;display:flex}
+.blk{flex:0 0 auto;border-right:2px solid var(--ink);padding:0 6px;font-size:13px;font-weight:600;line-height:72px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:width .7s cubic-bezier(.6,0,.2,1),background .4s ease}
+.free{flex:1 1 0;min-width:0;background:repeating-linear-gradient(135deg,#FFFFFF 0 8px,#ECEFE8 8px 16px)}
+.ninth{position:absolute;top:0;bottom:0;right:0;width:11.111%;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding-bottom:6px;font-size:12px;font-weight:700;pointer-events:none;transition:background .4s ease;border-left:2px dashed var(--ink);background:var(--light);color:var(--ink)}
+.over .ninth{background:rgba(185,113,79,.24);color:#7E4529}
+.hours .h9{color:var(--ink)}
+.over .h9{color:#9A5636}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--ink)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.task{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;color:var(--ink);background:#FFFFFF;border:1.5px solid var(--line2);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .3s ease}
+.task:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,33,29,.12)}
+.task[aria-pressed=true]{background:var(--light);border-color:var(--sage)}
+.task .t{font-weight:700;font-size:17px}
+.task .s{font-size:14px;line-height:1.4;color:var(--body)}
+.task .r{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:13px;font-weight:600;color:var(--body)}
+.track{position:relative;flex-shrink:0;width:42px;height:24px;border-radius:999px;background:var(--line2);transition:background .25s ease}
+.track i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s ease}
+.task[aria-pressed=true] .track{background:var(--sage)}
+.task[aria-pressed=true] .track i{transform:translateX(18px)}
+
+/* 2. Autopilot */
+.auto{gap:20px}
+.rail{position:relative;height:14px;margin:0 8px}
+.rail div{position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2)}
+.rail span{position:absolute;top:0;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--light);border:2px solid var(--ink);display:none;animation:flow 2.6s linear infinite}
+.is-auto .rail div{background:var(--ink)}
+.is-auto .rail span{display:block}
+@keyframes flow{from{left:0%}to{left:100%}}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.flow li{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.flow .n{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.flow .t{font-weight:700;font-size:19px;line-height:1.2;min-height:46px}
+.flow .x{font-size:15px;line-height:1.45;color:var(--body);flex:1 1 auto;min-height:88px}
+.chip{align-self:flex-start;margin-top:auto;white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1.5px solid var(--ink);transition:background .3s ease;background:#FFFFFF;color:var(--ink)}
+.chip.agent{background:var(--light)}
+.chip.done{background:var(--ink);color:#FFFFFF}
+.chip.human{background:var(--sage);border-color:var(--sage);color:#FFFFFF}
+.flowfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1.5px dashed var(--line2);font-size:14px;color:var(--muted)}
+.flowfoot strong{font-size:16px;font-weight:600;color:var(--ink)}
+
+/* 3. Ways */
+.way{background:var(--ink);color:#FFFFFF;border-radius:28px;padding:clamp(28px,4vw,52px);display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.way h3{flex:1 1 340px;min-width:0;font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-1px}
+.way ul{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.way li{display:flex;gap:12px;align-items:center;font-size:18px;line-height:1.4}
+.way svg{flex-shrink:0}
+
+/* 4. How */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:var(--ink);border-radius:2px}
+.steps ol{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.steps li{display:flex;flex-direction:column;gap:12px;transition:transform .2s ease}
+.steps li:hover{transform:translateY(-6px)}
+.steps .c{width:56px;height:56px;border-radius:50%;background:#FFFFFF;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.steps li:first-child .c{background:var(--light)}
+.steps li:last-child .c{background:var(--ink);color:var(--light)}
+.steps .t{font-weight:700;font-size:22px}
+.steps .x{font-size:16px;color:var(--soft)}
+
+/* 5. Talk */
+.talk{background:var(--ink);color:#FFFFFF}
+.talkin{max-width:1120px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.pitch{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.pitch .label,.pitch em{color:var(--light);font-style:normal}
+.pitch h2{font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-2px}
+.pitch p{font-size:18px;line-height:1.55;color:#C4CCC6}
+.founders{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #343C36;border-radius:20px;font-size:16px;line-height:1.5;color:#E2E8E3}
+.founders strong{color:#FFFFFF}
+.founders .m{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center}
+.founders svg{height:26px;width:auto;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.book,.book:hover{background:var(--light);color:var(--ink)}
+.book{font-weight:600;font-size:16px;padding:14px 22px;border-radius:999px;border:2px solid var(--light)}
+.mail,.mail:hover{color:#FFFFFF}
+.mail{font-weight:500;font-size:16px;padding:14px 20px;border-radius:999px;border:1.5px solid var(--soft)}
+.formcard{flex:1 1 380px;min-width:0;background:#FFFFFF;color:var(--ink);border-radius:24px;padding:32px}
+form{display:flex;flex-direction:column;gap:14px}
+.ftitle{font-weight:700;font-size:22px}
+label{font-size:14px;font-weight:600}
+input,textarea{width:100%;font-size:16px;padding:13px 15px;border-radius:12px;border:1.5px solid var(--ink);background:#FFFFFF;color:var(--ink);margin-top:-8px}
+textarea{resize:vertical}
+.send{font-size:16px;font-weight:600;padding:15px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#FFFFFF;margin-top:4px}
+.sent{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:32px 0}
+.sent .ok{width:60px;height:60px;border-radius:50%;background:var(--light);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.sent .t{font-weight:700;font-size:26px}
+.sent .x{font-size:16px;line-height:1.5;color:var(--body)}
+.send:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+form .trap{display:none}
+.err{font-size:15px;line-height:1.5;color:#7E4529}
+.err a{color:inherit;text-decoration:underline}
+.sent button{font-size:15px;font-weight:600;background:transparent;border:0;padding:8px 0;text-decoration:underline;cursor:pointer;color:var(--ink)}
+footer{border-top:1px solid #2C332E}
+footer>div{max-width:1120px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#A3ABA5}
+footer .fl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:16px}
+footer .logo,footer .logo:hover{gap:10px;font-size:20px;color:#FFFFFF}
+footer .logo svg{height:28px}
+footer .logo .the{color:#A3ABA5}
+
+/* Phones */
+@media (max-width:640px){
+nav{padding:12px 20px}
+.links a:not(.btn){display:none}
+.wrap{padding-left:20px;padding-right:20px}
+.hero{padding-top:56px}
+h1{letter-spacing:-2px}
+.hero p{font-size:19px}
+.card{padding:20px;border-radius:24px}
+.hours{font-size:11px}
+.hours .w{display:none}
+.blk{font-size:11px;padding:0 3px}
+.ninth{font-size:0;padding:0}
+.switch button{padding:11px 14px}
+.flow .t,.flow .x{min-height:0}
+.steps::before{left:27px;right:auto;top:0;bottom:60px;width:3px;height:auto}
+.steps li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:4px}
+.steps .c{grid-row:span 2}
+.steps .t{align-self:end}
+.talkin{padding:56px 20px}
+.pitch,.formcard{flex-basis:100%}
+.formcard{padding:24px}
+footer>div{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.up1,.up2,.up3,.bob,.rail span,.pulse{animation:none}
+.blk,.track i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="6 2 108 116"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M 62 44 A 24 24 0 1 0 62 45"/><path d="M 62 12 L 62 110 M 62 78 C 62 64 70 58 82 58 C 94 58 102 64 102 78 L 102 110"/></g></symbol>
+</svg>
+
+<header>
+<nav aria-label="Main">
+<a href="#top" class="logo" aria-label="The 9th Hour, back to top"><svg aria-hidden="true" viewBox="6 2 108 116"><use href="#mark"/></svg><span><span class="the">the</span> 9th hour</span></a>
+<div class="links">
+<a href="#try"><b>1</b> Try it</a>
+<a href="#auto"><b>2</b> Autopilot</a>
+<a href="#ways"><b>3</b> Pick a way</a>
+<a href="#how"><b>4</b> How it goes</a>
+<a href="#talk" class="btn"><b>5</b> Let’s talk</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+<h1 class="up1"><span>No more</span> <span><mark>9th hour.</mark></span></h1>
+<p class="up2">We find the busywork that keeps your team late, automate it with AI agents and smart workflows, and teach your team to run it. Everyone finishes on time.</p>
+<a href="#try" class="btn cta up3">See how it works <span class="bob" aria-hidden="true">↓</span></a>
+</section>
+
+<section id="try" class="wrap" style="padding-top:24px">
+<div class="head">
+<span class="label">Step 1 of 5 · Try it</span>
+<h2>Watch the 9th hour disappear.</h2>
+<p class="sub">A typical workday. Automate the busywork and see what happens to the overtime.</p>
+</div>
+<div class="card day over" id="day">
+<div class="dayhead">
+<span class="status" id="status" role="status"></span>
+<div class="dayctl">
+<button type="button" class="wbtn pulse" id="all"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="allLabel">Automate all busywork</span></button>
+<button type="button" class="iconbtn" id="resetDay" aria-label="Reset the workday" title="Reset"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+</div>
+</div>
+<div class="timeline">
+<div class="hours" aria-hidden="true"><span><span class="w">Hour </span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="h9">9th<span class="w"> hour</span></span></div>
+<div class="bar" id="bar" role="img"><div class="free" id="free"></div><div class="ninth" id="ninth" aria-hidden="true"></div></div>
+<div class="legend">
+<span><i style="background:#EDF1EA"></i>Work that needs people</span>
+<span><i style="background:#DED7CB"></i>Busywork, done by hand</span>
+<span><i style="background:#CFE6C3"></i>Automated (a quick human check)</span>
+</div>
+</div>
+<div class="tasks" id="tasks"></div>
+</div>
+<a href="#auto" class="next">Next: put it on autopilot <span aria-hidden="true">→</span></a>
+</section>
+
+<section id="auto" class="wrap">
+<div class="headrow">
+<div class="head" style="max-width:660px">
+<span class="label">Step 2 of 5 · Autopilot</span>
+<h2>Agents + automation, wired into your tools.</h2>
+<p class="sub" style="line-height:1.5">Take outreach, for example. From finding the right leads to the last follow-up, it runs itself. Your team only steps in when it counts.</p>
+</div>
+<div class="switch" id="modes" role="group" aria-label="Switch between manual and autopilot">
+<button type="button" data-v="manual" aria-pressed="true">Manual</button>
+<button type="button" data-v="agent" aria-pressed="false">AI agents</button>
+<button type="button" data-v="auto" aria-pressed="false">Autopilot ✦</button>
+</div>
+</div>
+<div class="card auto" id="autoCard">
+<div class="rail" aria-hidden="true"><div></div><span></span></div>
+<ol class="flow" id="flow"></ol>
+<div class="flowfoot"><strong id="flowSummary"></strong><span>Plugs into what you already use: CRM, email, sheets, Slack and more.</span></div>
+</div>
+<a href="#ways" class="next">Next: pick how we work together <span aria-hidden="true">→</span></a>
+</section>
+
+<section id="ways" class="wrap">
+<div class="headrow">
+<div class="head">
+<span class="label">Step 3 of 5 · Pick a way</span>
+<h2>With your team, or for them.</h2>
+</div>
+<div class="switch" id="tracks" role="group" aria-label="Choose a way to work">
+<button type="button" data-v="build" aria-pressed="true">Build with us</button>
+<button type="button" data-v="done" aria-pressed="false">Done for you</button>
+</div>
+</div>
+<div class="way"><h3 id="wayHead"></h3><ul id="wayList"></ul></div>
+<a href="#how" class="next">Next: what actually happens <span aria-hidden="true">→</span></a>
+</section>
+
+<section id="how" class="wrap" style="padding-bottom:56px;gap:28px">
+<div class="head">
+<span class="label">Step 4 of 5 · How it goes</span>
+<h2>Four steps. No mystery.</h2>
+</div>
+<div class="steps">
+<ol>
+<li><span class="c">01</span><span class="t">Sit with you</span><span class="x">We watch where the hours really go.</span></li>
+<li><span class="c">02</span><span class="t">Find the 9th hour</span><span class="x">Spot the busywork that keeps people late.</span></li>
+<li><span class="c">03</span><span class="t">Automate it</span><span class="x">Agents + automations, plugged into your tools.</span></li>
+<li><span class="c">04</span><span class="t">Hand it over</span><span class="x">Or train your team to own it.</span></li>
+</ol>
+</div>
+<a href="#talk" class="next">Last step: let’s talk <span aria-hidden="true">→</span></a>
+</section>
+
+<section id="talk" class="talk">
+<div class="talkin">
+<div class="pitch">
+<span class="label">Step 5 of 5 · Let’s talk</span>
+<h2>Find your <em>9th hour.</em></h2>
+<p>Free 30-minute call. We’ll spot what keeps your team late, and tell you honestly if AI is the right fix.</p>
+<div class="founders"><span class="m" aria-hidden="true" style="color:#1C211D"><svg viewBox="6 2 108 116"><use href="#mark"/></svg></span><span><strong>Talk to the founders.</strong> We’d rather leave your team more capable than dependent on us.</span></div>
+<div class="acts">
+<a href="https://in.zcal.info/8WyknZe3ZkM1oLGiMjOK" target="_blank" rel="noopener" class="btn book">Book a free call →</a>
+<a href="mailto:hello@the9thhour.in" class="mail">Send us an email</a>
+</div>
+</div>
+<div class="formcard">
+<form id="form" action="https://formspree.io/f/myejlygn" method="POST">
+<span class="ftitle">Or tell us what keeps your team late</span>
+<label for="f-name">Name</label>
+<input id="f-name" name="name" type="text" autocomplete="name" required>
+<label for="f-email">Work email</label>
+<input id="f-email" name="email" type="email" autocomplete="email" required>
+<label for="f-msg">What’s slowing your team down?</label>
+<textarea id="f-msg" name="message" rows="3" placeholder="Messy is fine."></textarea>
+<input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="err" role="alert" hidden>That didn’t go through. Please try again, or write to us at <a href="mailto:hello@the9thhour.in">hello@the9thhour.in</a>.</p>
+<button type="submit" class="btn send" id="send">Send →</button>
+</form>
+<div class="sent" id="sent" role="status" tabindex="-1" hidden>
+<span class="ok"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C211D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+<span class="t">Got it, thank you!</span>
+<span class="x">We’ll get back to you within a couple of working days.</span>
+<button type="button" id="again">Send another</button>
+</div>
+</div>
+</div>
+<footer>
+<div>
+<span class="fl"><span class="logo" role="img" aria-label="The 9th Hour"><svg aria-hidden="true" viewBox="6 2 108 116"><use href="#mark"/></svg><span><span class="the">the</span> 9th hour</span></span>AI agents &amp; automation, so your team finishes on time.</span>
+<span>© 2026 The 9th Hour</span>
+</div>
+</footer>
+</section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  /* Step 1: the workday. h = hours by hand, a = hours once automated */
+  var tasks = [
+    { id: 'deep', label: 'Real work', h: 3 },
+    { id: 'meet', label: 'Meetings', h: 1.5 },
+    { id: 'leads', label: 'Lead follow-ups', h: 1.5, a: 0.25, before: 'Writing every follow-up by hand.', after: 'Agent drafts them. You approve.' },
+    { id: 'report', label: 'Weekly report', h: 1, a: 0.25, before: 'Copy, paste, format, repeat.', after: 'Built automatically from your data.' },
+    { id: 'data', label: 'Data entry', h: 1, a: 0.2, before: 'Retyping forms into the CRM.', after: 'Read, filled, flagged if unsure.' },
+    { id: 'inbox', label: 'Inbox triage', h: 1, a: 0.25, before: 'Sorting every request yourself.', after: 'Tagged and routed for you.' }
+  ];
+  var on = {};
+  var fmt = function (x) {
+    var hrs = Math.floor(x + 1e-6), mins = Math.round((x - hrs) * 60);
+    if (mins === 60) { hrs += 1; mins = 0; }
+    return mins ? hrs + 'h ' + mins + 'm' : hrs + 'h';
+  };
+  tasks.forEach(function (t) {
+    t.blk = el('div', 'blk');
+    $('bar').insertBefore(t.blk, $('free'));
+    if (!t.a) return;
+    t.btn = el('button', 'task');
+    t.btn.type = 'button';
+    t.sub = el('span', 's');
+    t.state = el('span');
+    var track = el('span', 'track'), row = el('span', 'r');
+    track.setAttribute('aria-hidden', 'true');
+    track.appendChild(el('i'));
+    row.append(track, t.state);
+    t.btn.append(el('span', 't', t.label), t.sub, row);
+    t.btn.addEventListener('click', function () { on[t.id] = !on[t.id]; drawDay(); });
+    $('tasks').appendChild(t.btn);
+  });
+  function drawDay() {
+    var total = 0, any = false, all = true;
+    tasks.forEach(function (t) {
+      var auto = !!(t.a && on[t.id]), h = auto ? t.a : t.h, w = h / 9 * 100;
+      total += h;
+      t.blk.style.width = w.toFixed(3) + '%';
+      t.blk.style.background = !t.a ? '#EDF1EA' : auto ? '#CFE6C3' : '#DED7CB';
+      t.blk.title = t.label + ': ' + fmt(h) + (auto ? ' (automated)' : '');
+      t.blk.textContent = w >= 9 ? t.label : '';
+      if (!t.a) return;
+      if (auto) any = true; else all = false;
+      t.btn.setAttribute('aria-pressed', auto);
+      t.sub.textContent = auto ? t.after : t.before;
+      t.state.textContent = auto ? 'Automated' : 'Manual';
+    });
+    var over = Math.max(0, total - 8), late = over > 0.001;
+    $('day').classList.toggle('over', late);
+    $('free').title = 'Free: ' + fmt(Math.max(0, 9 - total));
+    $('ninth').textContent = late ? 'Overtime' : 'Yours again';
+    $('status').textContent = late
+      ? 'Today’s workday: ' + fmt(total) + '. That’s ' + fmt(over) + ' of 9th-hour overtime.'
+      : 'Workday: ' + fmt(total) + (all ? '. No 9th hour, plus time to think.' : '. No 9th hour today.');
+    $('bar').setAttribute('aria-label', 'Workday timeline totalling ' + fmt(total) + (late ? ', running into a 9th hour of overtime.' : ', finishing within 8 hours.'));
+    $('allLabel').textContent = all ? 'All automated' : 'Automate all busywork';
+    $('all').classList.toggle('pulse', !any);
+  }
+  $('all').addEventListener('click', function () {
+    tasks.forEach(function (t) { if (t.a) on[t.id] = true; });
+    drawDay();
+  });
+  $('resetDay').addEventListener('click', function () { on = {}; drawDay(); });
+  drawDay();
+
+  /* Shared toggle behaviour */
+  function toggle(id, draw) {
+    var buttons = $(id).querySelectorAll('button');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+        draw(b.dataset.v);
+      });
+    });
+  }
+
+  /* Step 2: outreach. manual / agent / auto = the copy in each mode */
+  var flow = [
+    { num: '01 · Target', title: 'Find the right ICP', manual: 'Guess who to target from gut feel.', agent: 'You ask the agent who to target. It suggests ICPs.', auto: 'ICPs drafted from your best customers. You approve.', human: true },
+    { num: '02 · Search', title: 'Build the list', manual: 'Hours of searching and spreadsheets.', agent: 'Agent finds matching companies and contacts.', auto: 'List built and enriched automatically.' },
+    { num: '03 · Write', title: 'Write the email', manual: 'Blank page, every single time.', agent: 'You brief the agent. It drafts personalised emails.', auto: 'Personalised drafts, queued for your OK.', human: true },
+    { num: '04 · Create', title: 'Make the assets', manual: 'Decks and one-pagers from scratch.', agent: 'Agent creates tailored decks and one-pagers.', auto: 'On-brand assets made for each prospect.' },
+    { num: '05 · Send', title: 'Send it out', manual: 'Copy, paste, send, repeat.', agent: 'Agent sends when you say go.', auto: 'Ready to go. You give the final OK, then it’s sent and logged in your CRM.', human: true },
+    { num: '06 · Follow up', title: 'Follow up', manual: 'Sticky notes and forgotten threads.', agent: 'Agent drafts every follow-up for you.', auto: 'Follow-ups go out on time, automatically. Hot replies come to you.' }
+  ];
+  var summary = {
+    manual: '6 steps, all on you. Every single campaign.',
+    agent: 'You drive. The agent does the heavy lifting.',
+    auto: 'Done for you, end to end. A human steps in only where it matters.'
+  };
+  flow.forEach(function (n) {
+    var li = el('li');
+    n.text = el('span', 'x');
+    n.chip = el('span', 'chip');
+    li.append(el('span', 'n', n.num), el('span', 't', n.title), n.text, n.chip);
+    $('flow').appendChild(li);
+  });
+  function drawFlow(mode) {
+    $('autoCard').classList.toggle('is-auto', mode === 'auto');
+    $('flowSummary').textContent = summary[mode];
+    flow.forEach(function (n) {
+      n.text.textContent = n[mode];
+      n.chip.textContent = mode === 'manual' ? 'You' : mode === 'agent' ? 'You + AI agent' : n.human ? 'Human in the loop' : 'Automated';
+      n.chip.className = 'chip' + (mode === 'manual' ? '' : mode === 'agent' ? ' agent' : n.human ? ' human' : ' done');
+    });
+  }
+  toggle('modes', drawFlow);
+  drawFlow('manual');
+
+  /* Step 3: two ways to work */
+  var ways = {
+    build: { head: 'We take back the 9th hour, then teach your team to keep it that way.', items: ['Training that turns “I’m not a tech person” into “I built that.”', 'Hands-on training at your team’s pace. No coding experience needed.', 'Your team builds the next agent without us'] },
+    done: { head: 'Tell us what keeps your team late. We automate it away.', items: ['We sit with your team and find the real bottleneck', 'Simple fixes that don’t need babysitting', 'Plain-English handover, zero jargon'] }
+  };
+  var tick = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFE6C3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+  function drawWay(v) {
+    $('wayHead').textContent = ways[v].head;
+    $('wayList').replaceChildren.apply($('wayList'), ways[v].items.map(function (text) {
+      var li = el('li');
+      li.innerHTML = tick;
+      li.appendChild(el('span', '', text));
+      return li;
+    }));
+  }
+  toggle('tracks', drawWay);
+  drawWay('build');
+
+  /* Step 5: the form goes to Formspree, which emails it to us.
+     Success shows only once Formspree has accepted the message. */
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('send').disabled) return;
+    var form = $('form'), stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 20000);
+    $('send').disabled = true;
+    $('send').textContent = 'Sending…';
+    $('err').hidden = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: stop.signal })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Form not accepted: ' + res.status);
+        form.reset();
+        form.hidden = true;
+        $('sent').hidden = false;
+        $('sent').focus();
+      })
+      .catch(function () { $('err').hidden = false; })
+      .finally(function () {
+        clearTimeout(timer);
+        $('send').disabled = false;
+        $('send').textContent = 'Send →';
+      });
+  });
+  $('again').addEventListener('click', function () {
+    $('sent').hidden = true;
+    $('form').hidden = false;
+    $('f-name').focus();
+  });
+})();
+</script>
+</body>
+</html>
